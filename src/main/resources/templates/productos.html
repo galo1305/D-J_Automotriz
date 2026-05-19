@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="/img/logo.png" alt="logo">
+            <span>D&J Automotriz</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/productos">Productos</a>
+            <a href="/citas/nuevo">Agendar Cita</a>
+        </div>
+    </div>
+
+    <!--Productos-->
+    <div class="container">
+
+        <h2 class="titulo">🛒 Catálogo de Repuestos</h2>
+        <p class="subtitulo">Explora nuestros productos disponibles</p>
+
+        <h2 class="titulo">🛒 Productos</h2>
+
+        <div class="grid">
+
+            <div class="card" th:each="p : ${productos}" th:if="${p.tipo == 'PRODUCTO'}">
+
+                <div class="card-img">
+                    <img th:src="${p.imgUrl}" alt="">
+                </div>
+
+                <div class="card-body">
+
+                    <h3 th:text="${p.nombre}"></h3>
+
+                    <p class="marca">
+                        Marca:
+                        <span th:text="${p.marca}"></span>
+                    </p>
+
+                    <p class="descripcion" th:text="${p.descripcion}">
+                    </p>
+                    <a th:href="'https://wa.me/51973874640?text=Hola, estoy interesado en el producto: ' + ${p.nombre}"
+                        class="btn">
+                        Consultar por WhatsApp
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2 class="titulo">🔌 Conectores</h2>
+
+        <div class="grid">
+
+            <div class="card" th:each="p : ${productos}" th:if="${p.tipo == 'CONECTOR'}">
+
+                <div class="card-img">
+                    <img th:src="${p.imgUrl}" alt="">
+                </div>
+
+                <div class="card-body">
+
+                    <h3 th:text="${p.nombre}"></h3>
+
+                    <p class="marca">
+                        Pines:
+                        <span th:text="${p.pines}"></span>
+                    </p>
+
+                    <p class="descripcion" th:text="${p.descripcion}">
+                    </p>
+                    <a th:href="'https://wa.me/51973874640?text=Hola, estoy interesado en el conector: ' + ${p.nombre}"
+                        class="btn">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2 class="titulo">🚚 Importaciones</h2>
+
+        <div class="grid">
+
+            <div class="card" th:each="p : ${productos}" th:if="${p.tipo == 'IMPORTACION'}">
+
+                <div class="card-img">
+                    <img th:src="${p.imgUrl}" alt="">
+                </div>
+
+                <div class="card-body">
+
+                    <h3 th:text="${p.nombre}"></h3>
+
+                    <p class="descripcion" th:text="${p.descripcion}">
+                    </p>
+                    <a th:href="'https://wa.me/51973874640?text=Hola, estoy interesado en la importación: ' + ${p.nombre}"
+                        class="btn">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div>
+                <h3>D&J Automotriz</h3>
+                <p>Especialistas en repuestos automotrices de calidad.</p>
+            </div>
+
+            <div>
+                <h4>Contacto</h4>
+                <p>📞 973874640 / 941 706 137</p>
+                <p>📍 Lima, Carretera central km 14.5 Paradero San German</p>
+                <p>📧 Correo electrónico: djlogisiticaautomotriz@gamil.com</p>
+            </div>
+
+            <div>
+                <h4>Horario</h4>
+                <p>Lunes a Viernes</p>
+                <p>8:30 AM - 6:00 PM</p>
+                <p>Sábado</p>
+                <p>8:30 AM - 12:00 PM</p>
+            </div>
+
+        </div>
+
+        <p class="copy">© 2026 D&J Automotriz - Todos los derechos reservados</p>
+    </footer>
+    <a href="https://wa.me/51973874640" class="whatsapp" target="_blank">
+        💬
+    </a>
+</body>
+
+</html>

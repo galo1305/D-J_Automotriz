@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="/img/logo.png" alt="logo">
+            <span>D&J Automotriz</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/productos">Productos</a>
+            <a href="/citas/nuevo">Agendar Cita</a>
+        </div>
+    </div>
+    <section class="cita-section">
+
+        <!-- LADO IZQUIERDO -->
+        <div class="cita-info">
+            <h1>Agenda tu cita 🚗</h1>
+            <p>Atención especializada en sistemas eléctricos automotrices.</p>
+
+            <ul>
+                <li>✔ Técnicos especializados</li>
+                <li>✔ Diagnóstico profesional</li>
+                <li>✔ Atención rápida</li>
+            </ul>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="form-container">
+
+            <h2>📅 Reservar cita</h2>
+
+            <form id="formCita" action="/citas/guardar" method="post" class="form-card">
+
+                <div class="form-group">
+                    <input type="text" name="nombreCliente" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="telefono" placeholder="Teléfono" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="vehiculo" placeholder="Vehículo">
+                </div>
+
+                <div class="form-group">
+                    <select name="servicio" required>
+                        <option value="">Seleccione servicio</option>
+
+                        <option value="Mantenimiento sistema arranque y carga">
+                            Mantenimiento sistema de arranque y carga
+                        </option>
+
+                        <option value="Reparación módulos electrónicos">
+                            Reparación y programación de módulos electrónicos
+                        </option>
+
+                        <option value="Scaneo automotriz">
+                            Scaneo automotriz (Volvo, Scania, Mercedes)
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <input type="date" name="fecha" required id="fecha">
+                    <input type="time" name="hora" required>
+                </div>
+
+                <button type="submit" class="btn-form">
+                    Confirmar Cita
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div>
+                <h3>D&J Automotriz</h3>
+                <p>Especialistas en repuestos automotrices de calidad.</p>
+            </div>
+
+            <div>
+                <h4>Contacto</h4>
+                <p>📞 973874640 / 941 706 137</p>
+                <p>📍 Lima, Carretera central km 14.5 Paradero San German</p>
+                <p>📧 Correo electrónico: djlogisiticaautomotriz@gamil.com</p>
+            </div>
+
+            <div>
+                <h4>Horario</h4>
+                <p>Lunes a Viernes</p>
+                <p>8:30 AM - 6:00 PM</p>
+                <p>Sábado</p>
+                <p>8:30 AM - 12:00 PM</p>
+            </div>
+
+        </div>
+
+        <p class="copy">© 2026 D&J Automotriz - Todos los derechos reservados</p>
+    </footer>
+    <a href="https://wa.me/51973874640" class="whatsapp" target="_blank">
+        💬
+    </a>
+    <script>
+
+    // BLOQUEAR FECHAS PASADAS
+    const hoy = new Date().toISOString().split("T")[0];
+    document.getElementById("fecha").setAttribute("min", hoy);
+
+    document.getElementById("formCita")
+        .addEventListener("submit", function (e) {
+
+        const fecha = document.querySelector('input[name="fecha"]').value;
+
+        // VALIDAR FECHA PASADA
+        if (fecha < hoy) {
+
+            e.preventDefault();
+
+            alert("❌ No puedes reservar fechas pasadas");
+
+            return;
+        }
+
+        // MENSAJE ÉXITO
+        alert("✅ Cita registrada correctamente");
+
+        // DATOS WHATSAPP
+        const nombre = document.querySelector('input[name="nombreCliente"]').value;
+        const hora = document.querySelector('input[name="hora"]').value;
+
+        const mensaje =
+            `Hola, agendé una cita.%0A` +
+            `Cliente: ${nombre}%0A` +
+            `Fecha: ${fecha}%0A` +
+            `Hora: ${hora}`;
+
+        window.open(
+            `https://wa.me/51973874640?text=${mensaje}`,
+            '_blank'
+        );
+
+    });
+
+</script>
+</body>
+
+</html>

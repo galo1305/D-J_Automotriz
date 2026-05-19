@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <span>🛠 Admin D&J</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+
+        <h2>📋 Gestión de Citas</h2>
+
+        <table class="tabla-admin">
+
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Vehículo</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="c : ${citas}">
+                    <td th:text="${c.nombreCliente}"></td>
+                    <td th:text="${c.telefono}"></td>
+                    <td th:text="${c.vehiculo}"></td>
+                    <td th:text="${c.servicio}"></td>
+                    <td th:text="${c.fecha}"></td>
+                    <td th:text="${c.hora}"></td>
+
+                    <!-- ESTADO -->
+                    <td>
+                        <span th:text="${c.estado}" th:class="'estado ' + 
+                                (${c.estado} == 'PENDIENTE' ? 'pendiente' : 
+                                (${c.estado} == 'CONFIRMADO' ? 'confirmado' : 'cancelado'))">
+                        </span>
+                    </td>
+
+                    <!-- ACCIONES -->
+                    <td>
+                        <a th:href="@{/admin/confirmar/{id}(id=${c.id})}" class="btn-accion confirmar">✔</a>
+                        <a th:href="@{/admin/cancelar/{id}(id=${c.id})}" class="btn-accion cancelar">✖</a>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div>
+                <h3>D&J Automotriz</h3>
+                <p>Especialistas en repuestos automotrices de calidad.</p>
+            </div>
+
+            <div>
+                <h4>Contacto</h4>
+                <p>📞 973874640 / 941 706 137</p>
+                <p>📍 Lima, Carretera central km 14.5 Paradero San German</p>
+                <p>📧 Correo electrónico: djlogisiticaautomotriz@gamil.com</p>
+            </div>
+
+            <div>
+                <h4>Horario</h4>
+                <p>Lunes a Viernes</p>
+                <p>8:30 AM - 6:00 PM</p>
+                <p>Sábado</p>
+                <p>8:30 AM - 12:00 PM</p>
+            </div>
+
+        </div>
+
+        <p class="copy">© 2026 D&J Automotriz - Todos los derechos reservados</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <span>📊 Admin Dashboard</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/citas">Citas</a>
+            <a href="/">Inicio</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+
+        <h2>📊 Resumen General</h2>
+
+        <!-- CARDS -->
+        <div class="grid">
+
+            <div class="card">
+                <h3>📅 Total de Citas</h3>
+                <p th:text="${total}"></p>
+            </div>
+
+            <div class="card">
+                <h3>⏳ Pendientes</h3>
+                <p th:text="${pendientes}"></p>
+            </div>
+
+            <div class="card">
+                <h3>✅ Confirmadas</h3>
+                <p th:text="${confirmadas}"></p>
+            </div>
+
+            <div class="card">
+                <h3>❌ Canceladas</h3>
+                <p th:text="${canceladas}"></p>
+            </div>
+
+        </div>
+
+        <!-- SECCION EXTRA -->
+        <div style="margin-top:40px;">
+            <h2>📌 Acciones rápidas</h2>
+
+            <a href="/admin/citas" class="btn">Ver todas las citas</a>
+            <a href="/citas/nuevo" class="btn">Crear nueva cita</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div>
+                <h3>D&J Automotriz</h3>
+                <p>Panel administrativo del sistema.</p>
+            </div>
+
+            <div>
+                <h4>Estado del sistema</h4>
+                <p>✔ Operativo</p>
+                <p>✔ Base de datos conectada</p>
+            </div>
+
+        </div>
+
+        <p class="copy">© 2026 D&J Automotriz</p>
+    </footer>
+
+</body>
+</html>
