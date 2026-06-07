@@ -1,28 +1,26 @@
-# Botica Estrella
+# Automotriz A&J
 
-Sistema web desarrollado para la gestión de productos farmacéuticos y atención al cliente mediante chatbot inteligente.
+Sitio web empresarial para la presentación de servicios automotrices.
 
 ## Tecnologías
 
-- Java
-- Php
-- MySQL
 - HTML
 - CSS
 - JavaScript
-- n8n
+- Spring boot
 
 ## Funcionalidades
 
-- Gestión de productos
+- Catálogo de servicios
+- Catalogo de productos
+- Información empresarial
+- Diseño responsivo
 - Panel administrativo
-- Chatbot integrado
 
 ## Capturas
 
-
-
 ## Demo
+
 
 
 ## Autor
