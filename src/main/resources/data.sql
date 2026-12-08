@@ -1,13 +1,3 @@
-DELETE FROM usuario;
-
-INSERT INTO usuario (username, password, rol)
-VALUES (
-  'admin',
-  '$2a$12$WUbMHR10Ub9XdkHRRNai/efIDaVvkUhjgRhwnl80rx1rCbNAONKYu', 
-  'ADMIN'
-);
-
-
 INSERT INTO producto (nombre, marca, descripcion, img_url, tipo, pines) VALUES
 ('Conector T hembra/macho 8 pines', '', 'Conector automotriz tipo T', '/img/conectores/conector T hembra_macho 8pines.jpeg', 'CONECTOR', 8),
 
